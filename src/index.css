@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', 'Noto Sans Devanagari', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    --font-chalk: 'Kalam', 'Noto Sans Devanagari', cursive;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-[#F7F8FA] text-[#0F172A] dark:bg-[#0B1117] dark:text-[#F1F5F9] antialiased selection:bg-amber-500/20 selection:text-amber-900 dark:selection:text-amber-200;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.font-chalk {
+  font-family: var(--font-chalk);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Authentic Slate Chalkboard Texture */
+.chalkboard-surface {
+  background-color: #102119;
+  background-image:
+    radial-gradient(ellipse at 20% 25%, rgba(255, 255, 255, 0.035) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 75%, rgba(255, 255, 255, 0.025) 0%, transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.008) 0px,
+      rgba(255, 255, 255, 0.008) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  box-shadow:
+    inset 0 0 60px rgba(0, 0, 0, 0.55),
+    0 12px 32px -8px rgba(0, 0, 0, 0.35);
+}
+
+.chalk-text-glow {
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Chalkboard KaTeX Overrides */
+.chalkboard-surface .katex {
+  color: #f8fafc;
+  font-size: 1.08em;
+}
+
+.chalkboard-surface .chalk-highlight .katex {
+  color: #fde047;
+}
+
+.chalkboard-surface .chalk-cyan .katex {
+  color: #7dd3fc;
+}
+
+@keyframes chalkStrokeIn {
+  0% {
+    opacity: 0.2;
+    transform: translateY(1.5px) scale(0.96);
+    filter: blur(0.6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.chalk-stroke-char {
+  display: inline-block;
+  animation: chalkStrokeIn 120ms ease-out forwards;
+}
+
+@keyframes chalkDustFade {
+  0% {
+    opacity: 0.65;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, 14px) scale(0.35);
+  }
+}
+
+.chalk-dust-mote {
+  animation: chalkDustFade 650ms ease-out forwards;
+}
+
+@keyframes dash {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

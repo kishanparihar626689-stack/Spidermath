@@ -1,0 +1,6 @@
+{
+  "name": "GURU AI",
+  "description": "हर सवाल का जवाब नहीं, हर सवाल की समझ। An intelligent Hindi AI teacher with an interactive digital blackboard for Mathematics, Reasoning, and Quantitative Aptitude.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
